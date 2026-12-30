@@ -148,7 +148,9 @@ public class GwtSoundGenerator extends SoundGenerator {
         for (int i = 0; i < 4; i++) {
             if ((voiceClockDividerTriggers[i] & soundClockDividerCounter) == 0) {
                 voiceCounters[i] = (voiceCounters[i] + 1) & 0x7F;
-                if (voiceCounters[i] == 0) {
+                // The 7-bit counter reloads when the incremented value reaches 127 (all ones),
+                // so the period is 127 - f increments (128 for f = 127), as on the VIC chip die shot.
+                if (voiceCounters[i] == 0x7F) {
                     // Reload the voice counter from the control register.
                     voiceCounters[i] = (mem[VIC_REG_10 + i] & 0x7F);
 

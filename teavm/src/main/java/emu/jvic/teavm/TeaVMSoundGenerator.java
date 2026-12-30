@@ -90,7 +90,9 @@ public class TeaVMSoundGenerator extends SoundGenerator {
         for (int index = 0; index < 4; index++) {
             if ((voiceClockDividerTriggers[index] & soundClockDividerCounter) == 0) {
                 voiceCounters[index] = (voiceCounters[index] + 1) & 0x7F;
-                if (voiceCounters[index] == 0) {
+                // The 7-bit counter reloads when the incremented value reaches 127 (all ones),
+                // so the period is 127 - f increments (128 for f = 127), as on the VIC chip die shot.
+                if (voiceCounters[index] == 0x7F) {
                     voiceCounters[index] = mem[vicReg10 + index] & 0x7F;
 
                     if (index == 3) {
